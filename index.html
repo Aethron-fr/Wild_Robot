@@ -46,6 +46,16 @@
       <canvas id="game-canvas"></canvas>
       <div id="ui-root"></div>
     </div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('ui-root').innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:center;height:100vh;padding:24px;text-align:center;color:#e6f4ea;font-family:sans-serif;pointer-events:auto;">' +
+          '<div style="max-width:520px;background:#0f1d1a;border:1px solid #4ade80;border-radius:12px;padding:24px;">' +
+          '<h2 style="color:#4ade80;margin-bottom:10px;">Run via Vite Dev Server</h2>' +
+          '<p style="color:#cbd5e1;line-height:1.6;">Opening index.html directly via file:// cannot load TypeScript modules. Run <code>npm run dev</code> in <code>g:\\WR</code> and open <b>http://localhost:5179/</b> (or open the built <code>dist/index.html</code> via a local server).</p>' +
+          '</div></div>';
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
